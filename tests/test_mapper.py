@@ -124,7 +124,7 @@ def test_get_polymorphic_base_model(polymorphic_employee_table, mapper):
         pass
 
     assert mapper._get_polymorphic_base_model(Employee) == Employee
-    assert mapper._get_polymorphic_base_model(Lawyer) == Employee
+    assert mapper._get_polymorphic_base_model(Lawyer) == Employeeyee
     assert mapper._get_polymorphic_base_model(ParaLegal) == Employee
 
 
