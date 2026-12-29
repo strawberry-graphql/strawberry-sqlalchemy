@@ -1,18 +1,19 @@
 from types import SimpleNamespace
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 import pytest
-from strawberry.types import Info
-
 from strawberry_sqlalchemy_mapper import (
     MissingSQLAlchemyLoaderError,
     StrawberrySQLAlchemyLoader,
 )
 from strawberry_sqlalchemy_mapper.mapper import _get_loader_from_info
 
+if TYPE_CHECKING:
+    from strawberry.types import Info
+
 
 def _info(context):
-    return cast(Info, SimpleNamespace(context=context))
+    return cast("Info", SimpleNamespace(context=context))
 
 
 def test_missing_loader_dict_context():
